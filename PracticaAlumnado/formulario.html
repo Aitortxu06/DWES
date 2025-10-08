@@ -1,3 +1,48 @@
- <html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario CF Somorrostro</title>
+</head>
+<body>
+    <h1>Formulario de Inscripción de alumnos</h1>
+<div class="formulario">
+    <form id="alumnos" action="PHP/formulario.php" method="post">
+    <div class="form">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required><br><br>
+    </div>
+    <div class="form">
+        <label>Apellidos:</label>
+        <input type="text" name="apellidos" required><br><br>
+    </div>
+    <div class="form">
+        <label>Fecha de Nacimiento:</label>
+        <input type="date" name="fecha" required><br><br>
+    </div>
+    <div class="form">
+        <label>Curso:</label>
+        <select name="curso" form="alumnos" value="1_Eso" required>
+            <option value="1º Eso"selected>1º Eso</option>
+            <option value="2º Eso">2º Eso</option>
+            <option value="3º Eso">3º Eso</option>
+            <option value="4º Eso">4º Eso</option>
+        </select>
+    </div>
+    <div class="form">
+         <label>Email educamos:</label>
+        <input type="email" name="email" required><br><br>
+    </div>
+    <div class="form">
+        <label>Contraseña educamos:</label>
+        <input type="password" name="password" required><br><br>
+    </div>
+    <div class="BotonAceptar">
+        <input class="enviar" type="submit" name="Matricular">
+    </div>
+    </form>
+</div>
     
- </html>
+</body>
+</html>
