@@ -1,0 +1,7 @@
+De todas las partes que tiene un fichero Dockerfile ¿De que se encarga el comando ENV?
+- El comando ENV en un archivo Dockerfile se encarga de establecer una variable de entorno que pueden utilizarse en el interior de los contenedores de la plataforma. Para establecer los valores, el usuario tiene la posibilidad de aprovechar el inicio o arranque de los contenedores aunque puede proporcionar estas variables de forma preterminada.
+Pagina: https://keepcoding.io/blog/que-es-dockerfile-env/ 
+
+Por otro lado, ¿qué es el environment de un programa?
+- Un entorno de desarrollo o environment es un espacio de trabajo que permite a los desarrolladores crear y modificar una aplicación sin impactar la versión final del software.
+Pagina : https://universidadeuropea.com/blog/entorno-desarrollo/#:~:text=Un%20entorno%20de%20desarrollo%20es,la%20versi%C3%B3n%20final%20del%20software.
