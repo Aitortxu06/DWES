@@ -8,8 +8,11 @@
 $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Problemas al establecer conexion");
     if ($conn) {
         echo "Conexión exitosa con MySQLi <br>";
+    } else {
+        die("❌ Error de conexión con MySQL: " . mysqli_connect_error());
     }
 
+// Recibir datos del formulario
 $nombre = $_POST['nombre'];
 $apellidos = $_POST['apellidos'];
 $fecha = $_POST['fecha'];
@@ -18,27 +21,45 @@ $email = $_POST['email'];
 $password = $_POST['password'];
 
 
-# Introducir deporte $_POST
-$insert = mysqli_query(
-    $conn,
-    "INSERT INTO deporte (nombre, precioHora, fechaCreacion) 
-     VALUES ('$nombre', '$precioHora', NOW())"
-) or die("Problemas al insertar registros en la tabla deporte: " . mysqli_error($conn));
+# paso 1: hacer un select * from alumnos y contar el numero de filas
+# paso 2: si hay menos de 25 alumnos --> insert
+# paso 2.1: sino no hacemos el insert, echo mensaje de error
+
+
+// Paso 1: Comprobar número de alumnos en ese curso
+$consulta = mysqli_query($conn, "SELECT COUNT(*) AS total FROM alumno WHERE curso = '$curso'");
+$datos = mysqli_fetch_assoc($consulta);
+
+if ($datos['total']>= 25){
+     echo "<p style='color:red; font-weight:bold;'> No se pueden matricular mas de 25 alumnos en $curso.</p>";
+// Paso 2: Si hay menos de 25 alumnos hacemos el insert
+} else {
+    $insert = mysqli_query($conn,"INSERT INTO alumno (nombre, apellidos, fecha, curso, email, password) 
+     VALUES ('$nombre', '$precioHora', NOW(), '$curso', '$email', '$password')"
+        //paso 2.1: sino no hacemos el insert, echo mensaje de error
+        ) or die("Problemas al insertar registros en la tabla deporte: " . mysqli_error($conn));
+}
 
 if ($insert) {
-    echo "✅ Registro insertado correctamente.";
+     echo "<p style='color:green; font-weight:bold;'> Alumno/a registrado correctamente.</p>";
+} else {
+     echo "<p style='color:red;'> Error al insertar registro: " . mysqli_error($conn) . "</p>";
 }
 
 
 // Cierra la conexión al finalizar
-$conn->close();
+mysqli_close($conn);
 ?>
-
 <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado de Registro</title>
+    <link rel="stylesheet" href="../estilos.css">
+</head>
 <body>
-    <footer>
-        <a href="../formularioDeporte.html"><br>Volver<br></a>
-    </footer>
+    <br>
+    <a href="../formularioAlumnos.html" class="boton-lista"> Volver al formulario</a>
+    <a href="../listaDeAlumnos.php" class="boton-lista"> Ver lista de alumnos</a>
 </body>
 </html>
-?>

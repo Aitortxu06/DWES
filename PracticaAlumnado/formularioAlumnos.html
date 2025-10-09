@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/PracticaAlumnado/CSS/formularioAlumnos.css">
     <title>Formulario CF Somorrostro</title>
 </head>
 <body>
@@ -36,13 +37,14 @@
     </div>
     <div class="form">
         <label>Contraseña educamos:</label>
-        <input type="password" name="password" required><br><br>
+        <input type="password" name="password" minlength="8" required><br><br>
     </div>
     <div class="BotonAceptar">
         <input class="enviar" type="submit" name="Matricular">
     </div>
     </form>
 </div>
+    <a href="listaDeAlumnos.php" class="boton-lista">Ver lista de alumnos</a>
     
 </body>
 </html>

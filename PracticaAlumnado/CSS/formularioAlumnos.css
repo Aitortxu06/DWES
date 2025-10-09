@@ -1,0 +1,115 @@
+/* --- ESTILOS GENERALES --- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e6f0ff, #f9f9f9);
+    color: #333;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* --- TÍTULO --- */
+h1 {
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+    margin: 0;
+    font-size: 1.8em;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* --- CONTENEDOR DEL FORMULARIO --- */
+.formulario {
+    background-color: white;
+    width: 400px;
+    margin: 40px auto;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* --- CAMPOS INDIVIDUALES --- */
+.form {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #003366;
+}
+
+/* --- CAMPOS DE ENTRADA Y SELECT --- */
+input[type="text"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: #0055aa;
+    box-shadow: 0 0 5px rgba(0,85,170,0.3);
+    outline: none;
+}
+
+/* --- BOTÓN DE ENVÍO --- */
+.BotonAceptar {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.enviar {
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.enviar:hover {
+    background-color: #0055aa;
+    transform: scale(1.03);
+}
+
+/* --- ENLACE HACIA LA LISTA DE ALUMNOS --- */
+.boton-lista {
+    display: inline-block;
+    background-color: #0055aa;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.boton-lista:hover {
+    background-color: #0077dd;
+    transform: scale(1.03);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 480px) {
+    .formulario {
+        width: 90%;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+}
