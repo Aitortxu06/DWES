@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>LISTA DE ALUMNOS CON TODOS SUS DATOS PERSONALES</title>
+    <title>TABLA DE ALUMNOS CON TODOS SUS DATOS PERSONALES</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -21,26 +21,40 @@ $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Probl
 
 # Creamos el array
     # Aquí, en vuestro proyecto deberíais de recoger los datos con SQL
-    $sql = "SELECT nombre, apellidos, fecha, curso, email FROM alumno ORDER BY curso, apellidos";
+    $sql = "SELECT * FROM alumnos ORDER BY curso, apellidos";
     $resultado = mysqli_query($conn,$sql);
 
-    # Creamos la lista, sus partes fijas las vamos a escribir directamente
-    if (mysqli_num_rows($resultado) > 0){
-         echo "<ul class='lista-alumnos'>";
-         while($fila = mysqli_fetch_assoc($resultado)) {
-            echo "<li>";
-            echo "<strong>{$fila['nombre']} {$fila['apellidos']}</strong><br>";
-            echo "Fecha de nacimiento: {$fila['fecha']}<br>";
-            echo "Curso: {$fila['curso']}<br>";
-            echo "Email: {$fila['email']}<br>";
-            echo "</li>";
-        }
-        echo "</ul>";
-    } else {
+    # Creamos la lista, sus partes fijas las vamos a escribir directamente 
+    // NO HE CONSEGUIDO HACERLO POR LISTA POR ESO LO HE HECHO POR TABLA EXPLICAMELO EL PROXIMO DIA.
+    if ($resultado) {
+        if (mysqli_num_rows($resultado) > 0) {
+            echo "<table border='1'>";
+            echo "<tr>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Fecha de nacimiento</th>
+                    <th>Curso</th>
+                    <th>Email</th>
+                </tr>";
+
+            while ($fila = mysqli_fetch_assoc($resultado)) {
+                echo "<tr>";
+                echo "<td>" . $fila['nombre'] . "</td>";
+                echo "<td>" . $fila['apellidos'] . "</td>";
+                echo "<td>" . $fila['fecha_nacimiento'] . "</td>";
+                echo "<td>" . $fila['curso'] . "</td>";
+                echo "<td>" . $fila['email'] . "</td>";
+                echo "</tr>";
+            }
+
+            echo "</table><br>";
+        } else {
 
         echo "<p>No hay alumnos registrados actualmente</p>";
+        }
+    } else {
+        echo "<p style='color:red;'>Error en la consulta: " . mysqli_error($conn) . "</p>";
     }
-
 // Cerramos la conexión
 mysqli_close($conn);
 ?>

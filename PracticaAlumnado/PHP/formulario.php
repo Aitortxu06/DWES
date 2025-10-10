@@ -15,10 +15,10 @@ $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Probl
 // Recibir datos del formulario
 $nombre = $_POST['nombre'];
 $apellidos = $_POST['apellidos'];
-$fecha = $_POST['fecha'];
+$fecha = $_POST['fecha_nacimiento'];
 $curso = $_POST['curso'];
 $email = $_POST['email'];
-$password = $_POST['password'];
+$contrasena = $_POST['pass'];
 
 
 # paso 1: hacer un select * from alumnos y contar el numero de filas
@@ -27,21 +27,21 @@ $password = $_POST['password'];
 
 
 // Paso 1: Comprobar número de alumnos en ese curso
-$consulta = mysqli_query($conn, "SELECT COUNT(*) AS total FROM alumnos WHERE curso = '$curso'");
-$datos = mysqli_fetch_assoc($consulta);
+$sql_insert = "SELECT COUNT(*) AS total FROM alumnos WHERE curso = '$curso'";
+$result = mysqli_query($conn, $sql_insert);
+$filas = mysqli_fetch_assoc($result);
 
-if ($datos['total']>= 25){
+if ($filas['total']>= 25){
      echo "<p style='color:red; font-weight:bold;'> No se pueden matricular mas de 25 alumnos en $curso.</p>";
 // Paso 2: Si hay menos de 25 alumnos hacemos el insert
 } else {
-    $insert = mysqli_query($conn,"INSERT INTO alumnos (nombre, apellidos, fecha, curso, email, 'password') 
-     VALUES ('$nombre', '$apellidos', NOW(), '$curso', '$email', '$password')"
+    $sql_insert = ("INSERT INTO alumnos (nombre, apellidos, fecha_nacimiento, curso, email, `password`) 
+     VALUES ('$nombre', '$apellidos', NOW(), '$curso', '$email', '$contrasena')"
         //paso 2.1: sino no hacemos el insert, echo mensaje de error
-    ) or die("Problemas al insertar registros en la tabla deporte: " . mysqli_error($conn));
-
+     ) or die("Problemas al insertar registros en la tabla alumnos: " . mysqli_error($conn));
 }
 
-if ($insert) {
+if ($sql_insert) {
      echo "<p style='color:green; font-weight:bold;'> Alumno/a registrado correctamente.</p>";
 } else {
      echo "<p style='color:red;'> Error al insertar registro: " . mysqli_error($conn) . "</p>";
@@ -51,6 +51,7 @@ if ($insert) {
 // Cierra la conexión al finalizar
 mysqli_close($conn);
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
