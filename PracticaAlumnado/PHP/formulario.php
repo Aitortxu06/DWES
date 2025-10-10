@@ -56,7 +56,7 @@ mysqli_close($conn);
 <head>
     <meta charset="UTF-8">
     <title>Resultado de Registro</title>
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="../CSS/formularioAlumnos.css">
 </head>
 <body>
     <br>
