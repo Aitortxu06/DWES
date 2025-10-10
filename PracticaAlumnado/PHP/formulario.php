@@ -34,10 +34,11 @@ if ($datos['total']>= 25){
      echo "<p style='color:red; font-weight:bold;'> No se pueden matricular mas de 25 alumnos en $curso.</p>";
 // Paso 2: Si hay menos de 25 alumnos hacemos el insert
 } else {
-    $insert = mysqli_query($conn,"INSERT INTO alumnos (nombre, apellidos, fecha, curso, email, password) 
+    $insert = mysqli_query($conn,"INSERT INTO alumnos (nombre, apellidos, fecha, curso, email, 'password') 
      VALUES ('$nombre', '$apellidos', NOW(), '$curso', '$email', '$password')"
         //paso 2.1: sino no hacemos el insert, echo mensaje de error
     ) or die("Problemas al insertar registros en la tabla deporte: " . mysqli_error($conn));
+
 }
 
 if ($insert) {
