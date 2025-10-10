@@ -11,7 +11,7 @@
     $servername = "localhost";
     $username = "root";
     $password = "";
-    $dbname = "practicaaalumnado";
+    $dbname = "practicaalumnado";
 
 // Crea la conexión
 $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Problemas al establecer conexion");
@@ -44,7 +44,7 @@ $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Probl
 // Cerramos la conexión
 mysqli_close($conn);
 ?>
-<a href="formularioAlumnos.html" class="boton-lista"> Volver al formulario</a>
+<a href="/PracticaAlumnado/formularioAlumnos.html" class="boton-lista"> Volver al formulario</a>
 </body>
 </html>
 

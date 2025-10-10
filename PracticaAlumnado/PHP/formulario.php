@@ -2,14 +2,14 @@
     $servername = "localhost";
     $username = "root";
     $password = "";
-    $dbname = "practicaaalumnado";
+    $dbname = "practicaalumnado";
 
 // Crea la conexión
 $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Problemas al establecer conexion");
     if ($conn) {
         echo "Conexión exitosa con MySQLi <br>";
     } else {
-        die("❌ Error de conexión con MySQL: " . mysqli_connect_error());
+        die(" Error de conexión con MySQL: " . mysqli_connect_error());
     }
 
 // Recibir datos del formulario
@@ -27,17 +27,17 @@ $password = $_POST['password'];
 
 
 // Paso 1: Comprobar número de alumnos en ese curso
-$consulta = mysqli_query($conn, "SELECT COUNT(*) AS total FROM alumno WHERE curso = '$curso'");
+$consulta = mysqli_query($conn, "SELECT COUNT(*) AS total FROM alumnos WHERE curso = '$curso'");
 $datos = mysqli_fetch_assoc($consulta);
 
 if ($datos['total']>= 25){
      echo "<p style='color:red; font-weight:bold;'> No se pueden matricular mas de 25 alumnos en $curso.</p>";
 // Paso 2: Si hay menos de 25 alumnos hacemos el insert
 } else {
-    $insert = mysqli_query($conn,"INSERT INTO alumno (nombre, apellidos, fecha, curso, email, password) 
-     VALUES ('$nombre', '$precioHora', NOW(), '$curso', '$email', '$password')"
+    $insert = mysqli_query($conn,"INSERT INTO alumnos (nombre, apellidos, fecha, curso, email, password) 
+     VALUES ('$nombre', '$apellidos', NOW(), '$curso', '$email', '$password')"
         //paso 2.1: sino no hacemos el insert, echo mensaje de error
-        ) or die("Problemas al insertar registros en la tabla deporte: " . mysqli_error($conn));
+    ) or die("Problemas al insertar registros en la tabla deporte: " . mysqli_error($conn));
 }
 
 if ($insert) {
@@ -55,11 +55,11 @@ mysqli_close($conn);
 <head>
     <meta charset="UTF-8">
     <title>Resultado de Registro</title>
-    <link rel="stylesheet" href="../estilos.css">
+    <link rel="stylesheet" href="">
 </head>
 <body>
     <br>
-    <a href="../formularioAlumnos.html" class="boton-lista"> Volver al formulario</a>
-    <a href="../listaDeAlumnos.php" class="boton-lista"> Ver lista de alumnos</a>
+    <a href="/PracticaAlumnado/formularioAlumnos.html" class="boton-lista"> Volver al formulario</a>
+    <a href="listaDeAlumnos.php" class="boton-lista"> Ver lista de alumnos</a>
 </body>
 </html>

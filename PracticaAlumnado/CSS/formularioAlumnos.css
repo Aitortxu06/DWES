@@ -1,34 +1,31 @@
-/* --- ESTILOS GENERALES --- */
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #e6f0ff, #f9f9f9);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #e9ecf1;        
     color: #333;
     margin: 0;
     padding: 0;
     text-align: center;
 }
 
-/* --- TÍTULO --- */
 h1 {
-    background-color: #003366;
-    color: white;
+    background-color: #002f6c;        
+    color: #ffffff;
     padding: 20px;
     margin: 0;
     font-size: 1.8em;
+    letter-spacing: 0.5px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
-/* --- CONTENEDOR DEL FORMULARIO --- */
 .formulario {
-    background-color: white;
+    background-color: #ffffff;
     width: 400px;
-    margin: 40px auto;
-    padding: 25px 30px;
+    margin: 50px auto;
+    padding: 25px 35px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    
 }
 
-/* --- CAMPOS INDIVIDUALES --- */
 .form {
     margin-bottom: 15px;
     text-align: left;
@@ -37,11 +34,11 @@ h1 {
 label {
     display: block;
     font-weight: bold;
-    margin-bottom: 5px;
-    color: #003366;
+    margin-bottom: 6px;
+    color: #002f6c;
+    font-size: 0.95em;
 }
 
-/* --- CAMPOS DE ENTRADA Y SELECT --- */
 input[type="text"],
 input[type="date"],
 input[type="email"],
@@ -49,60 +46,59 @@ input[type="password"],
 select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #bfc9d3;
     border-radius: 6px;
+    box-sizing: border-box;
     font-size: 1em;
-    transition: 0.2s;
+    transition: all 0.2s;
 }
 
-input:focus,
-select:focus {
-    border-color: #0055aa;
-    box-shadow: 0 0 5px rgba(0,85,170,0.3);
+input:focus, select:focus {
+    border-color: #0061a8;
+    box-shadow: 0 0 5px rgba(0, 97, 168, 0.3);
     outline: none;
 }
 
-/* --- BOTÓN DE ENVÍO --- */
 .BotonAceptar {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
 .enviar {
-    background-color: #003366;
-    color: white;
+    background-color: #0061a8;        
+    color: #ffffff;
     border: none;
-    padding: 12px 25px;
+    padding: 10px 25px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 1em;
+    font-weight: bold;
     transition: background 0.3s, transform 0.1s;
 }
 
 .enviar:hover {
-    background-color: #0055aa;
+    background-color: #004f8a;        
     transform: scale(1.03);
 }
 
-/* --- ENLACE HACIA LA LISTA DE ALUMNOS --- */
 .boton-lista {
     display: inline-block;
-    background-color: #0055aa;
+    background-color: #004f8a;
     color: white;
     padding: 10px 20px;
     border-radius: 8px;
     text-decoration: none;
-    margin-top: 15px;
+    margin-top: 25px;
     font-weight: bold;
     transition: background 0.3s, transform 0.1s;
 }
 
 .boton-lista:hover {
-    background-color: #0077dd;
+    background-color: #006fcf;
     transform: scale(1.03);
 }
 
-/* --- RESPONSIVE --- */
+/* RESPONSIVE */
 @media (max-width: 480px) {
     .formulario {
         width: 90%;
@@ -110,6 +106,7 @@ select:focus {
     }
 
     h1 {
-        font-size: 1.5em;
+        font-size: 1.4em;
+        padding: 15px;
     }
 }
