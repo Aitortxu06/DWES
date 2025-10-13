@@ -35,13 +35,13 @@ if ($filas['total']>= 25){
      echo "<p style='color:red; font-weight:bold;'> No se pueden matricular mas de 25 alumnos en $curso.</p>";
 // Paso 2: Si hay menos de 25 alumnos hacemos el insert
 } else {
-    $sql_insert = ("INSERT INTO alumnos (nombre, apellidos, fecha_nacimiento, curso, email, `password`) 
-     VALUES ('$nombre', '$apellidos', NOW(), '$curso', '$email', '$contrasena')"
+    $sql_insert = "INSERT INTO alumnos (nombre, apellidos, fecha_nacimiento, curso, email, `pass`) 
+     VALUES ('$nombre', '$apellidos', NOW(), '$curso', '$email', '$contrasena')";
         //paso 2.1: sino no hacemos el insert, echo mensaje de error
-     ) or die("Problemas al insertar registros en la tabla alumnos: " . mysqli_error($conn));
+     $result = mysqli_query($conn, $sql_insert) or die("Problemas al insertar registros en la tabla alumnos: " . mysqli_error($conn));
 }
 
-if ($sql_insert) {
+if ($result) {
      echo "<p style='color:green; font-weight:bold;'> Alumno/a registrado correctamente.</p>";
 } else {
      echo "<p style='color:red;'> Error al insertar registro: " . mysqli_error($conn) . "</p>";
@@ -62,6 +62,6 @@ mysqli_close($conn);
 <body>
     <br>
     <a href="/PracticaAlumnado/formularioAlumnos.html" class="boton-lista"> Volver al formulario</a>
-    <a href="listaDeAlumnos.php" class="boton-lista"> Ver lista de alumnos</a>
+    <a href="/PracticaAlumnado/PHP/listaDeAlumnos.php" class="boton-lista"> Ver lista de alumnos</a>
 </body>
 </html>
