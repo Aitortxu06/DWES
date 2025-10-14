@@ -24,9 +24,9 @@ $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Probl
     $sql = "SELECT * FROM alumnos ORDER BY curso, apellidos";
     $resultado = mysqli_query($conn,$sql);
 
-    # Creamos la lista, sus partes fijas las vamos a escribir directamente 
+    # Creamos la tabla, sus partes fijas las vamos a escribir directamente
     // NO HE CONSEGUIDO HACERLO POR LISTA POR ESO LO HE HECHO POR TABLA EXPLICAMELO EL PROXIMO DIA.
-    if ($resultado) {
+    /*if ($resultado) {
         if (mysqli_num_rows($resultado) > 0) {
             echo "<table border='1'>";
             echo "<tr>
@@ -51,6 +51,29 @@ $conn = mysqli_connect($servername, $username, $password, $dbname) or die("Probl
         } else {
 
         echo "<p>No hay alumnos registrados actualmente</p>";
+        }
+    } else {
+        echo "<p style='color:red;'>Error en la consulta: " . mysqli_error($conn) . "</p>";
+    }*/
+    # Lo voy a hacer por lista para que veas que ya se hacerlo por lista tambien.
+    if ($resultado) {
+        if (mysqli_num_rows($resultado) > 0) {
+
+            echo "<ul>";
+
+            while ($fila = mysqli_fetch_assoc($resultado)) {
+                echo "<li>";
+                    echo "<strong>Nombre:</strong> " . $fila['nombre'] . "<br>";
+                    echo "<strong>Apellidos:</strong> " . $fila['apellidos'] . "<br>";
+                    echo "<strong>Fecha de Nacimiento:</strong> " . $fila['fecha_nacimiento'] . "<br>";
+                    echo "<strong>Curso:</strong> " . $fila['curso'] . "<br>";
+                    echo "<strong>Email:</strong> " . $fila['email'] . "<br>";
+                echo "</li><hr>"; //hr es una linea separadora entre alumnos
+            }
+
+            echo "</ul>";
+        } else {
+            echo "<p>No hay alumnos registrados actualmente</p>";
         }
     } else {
         echo "<p style='color:red;'>Error en la consulta: " . mysqli_error($conn) . "</p>";
